@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Spoon </title>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css' rel='stylesheet' />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo" onclick="navigateTo('home')">
+                The Velvet Spoon
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="navigateTo('home')" id="link-home" class="active-link">Home</a></li>
+                <li><a onclick="navigateTo('menu')" id="link-menu">Menu</a></li>
+                <li><a onclick="navigateTo('reservation')" id="link-reservation">Reservation</a></li>
+                <li><a onclick="navigateTo('contact')" id="link-contact">Contact</a></li>
+                <li onclick="navigateTo('cart')" id="link-cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="cart-icon">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                    </svg>
+                    <span id="cart-total" class="cart-count-badge">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="view-home" class="page-view active">
+            <section id="hero">
+                <h1>Welcome to Our Table.</h1>
+                <p>Good food, great vibes, and flavors that feel like home. <br>Come hungry, leave happy.</p>
+                <br>
+                <button class="btn-cta" onclick="navigateTo('menu')">View Menu</button>
+            </section>
+
+            <section id="story">
+                <div class="story-content">
+                    <h2 class="section-title" style="text-align: left; margin-left: 0;">Our Philosophy</h2>
+                    <p>At The Velvet Spoon, we believe that dining is not just about sustenance, but about
+                        storytelling. Founded in 2015, our mission has been to deconstruct classic dishes and rebuild
+                        them with modern techniques and unexpected ingredients.</p>
+                    <br>
+                    <p>Our kitchen is a laboratory of taste, where our chefs constantly experiment to bring you the
+                        "Verse" of flavors—a universe on a plate.</p>
+                    <br>
+                </div>
+            </section>
+
+            <section id="features">
+                <h2 class="section-title">The Experience</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h3>Farm to Table</h3>
+                        <p>We partner with 25 local farms to ensure 80% of our ingredients are sourced within 50 miles.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h3>Artisan Chefs</h3>
+                        <p>Led by Executive Chef Elena Vance, our team brings Michelin-star precision to every dish.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h3>Private Dining</h3>
+                        <p>Host exclusive gatherings in our 'Ambassador's Suite', offering bespoke menus and an intimate
+                            atmosphere for special occasions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="special">
+                <h2 class="section-title">Chef's Daily Selection</h2>
+                <div id="special-container">
+                    <p>Loading Chef's choice...</p>
+                </div>
+            </section>
+
+            <section id="gallery">
+                <h2 class="section-title"> Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://www.themealdb.com/images/media/meals/xxpqsy1511452222.jpg" alt="Food 1"></div>
+                    <div class="gallery-item"><img src="https://www.themealdb.com/images/media/meals/sywswr1511383814.jpg" alt="Food 2"></div>
+                    <div class="gallery-item"><img src="https://www.themealdb.com/images/media/meals/tvtxpq1511464705.jpg" alt="Food 3"></div>
+                    <div class="gallery-item"><img src="https://www.themealdb.com/images/media/meals/urtqut1511723591.jpg" alt="Food 4"></div>
+                </div>
+            </section>
+
+            <section id="testimonials">
+                <h2 class="section-title">Guest Reviews</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The best dining experience I've had in years. The fusion of flavors
+                            is simply out of this world! The Chef's Special was a revelation."</p>
+                        <p class="testimonial-author">- Shanaya Singh</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Absolutely love the ambiance and the staff is incredibly attentive.
+                            Highly recommended for date nights or special anniversaries."</p>
+                        <p class="testimonial-author">- Robert Green</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="newsletter-section">
+                <h2>Join The Velvet Spoon</h2>
+                <p>Subscribe for exclusive offers, secret menu items, and future events.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Enter your email" required style="padding: 12px; width: 60%; border-radius: 4px;">
+                    <button type="submit" class="btn-cta" style="border-radius: 4px; border:none;">Subscribe</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="view-menu" class="page-view">
+            <section id="menu">
+                <h2 class="section-title">Our Menu</h2>
+
+                <div class="menu-header-controls">
+                    <div class="filter-controls">
+                        <button class="filter-btn active" data-category="All">All</button>
+                        <button class="filter-btn" data-category="Breakfast">Breakfast</button>
+                        <button class="filter-btn" data-category="Lunch">Lunch</button>
+                        <button class="filter-btn" data-category="Starter">Starters</button>
+                        <button class="filter-btn" data-category="Dessert">Dessert</button>
+                    </div>
+
+                    <div class="dietary-switch" id="dietary-toggle" data-state="all">
+                        <span class="dietary-option opt-all">All</span>
+                        <span class="dietary-option opt-veg">Veg</span>
+                        <span class="dietary-option opt-non">Non-Veg</span>
+                    </div>
+                </div>
+
+                <div id="menu-grid">
+                    </div>
+            </section>
+        </div>
+
+        <div id="view-cart" class="page-view">
+            <section id="cart">
+                <h2 class="section-title">Your Order</h2>
+                <div id="cart-items-container">
+                    </div>
+                <div id="cart-summary" style="text-align: center; margin-top: 2rem;">
+                    <h3>Total: ₹<span id="cart-page-total">0</span></h3>
+                    <br>
+                    <button class="btn-cta" onclick="checkout()">Checkout</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-reservation" class="page-view">
+            <section id="reservation">
+                <h2 class="section-title">Book a Table</h2>
+                <form id="reservation-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="3f7542ff-06ea-4dc1-a2b7-5685f1c42dee">
+                    <input type="hidden" name="subject" value="New Reservation from Flavor Verse">
+                    <input type="hidden" name="from_name" value="Flavor Verse Reservation">
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe">
+                        <small class="error-msg">Name cannot be empty.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com">
+                        <small class="error-msg">Please enter a valid email with '@'.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="10" value="2">
+                    </div>
+
+                    <button type="submit" class="btn-cta">Confirm Reservation</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="view-contact" class="page-view">
+            <section id="contact">
+                <h2 class="section-title">Find Us</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <p style="margin-bottom: 0.5rem; font-size: 1.1rem;">Mumbai, Maharahtra</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Phone:</strong> +91 9325785822</p>
+                    <p><strong>Email:</strong> connect@Thevelvetspoon.in</p>
+                </div>
+                <div id="map-container"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 The Velvet Spoon. All rights reserved.</p>
+    </footer>
+
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js' crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
